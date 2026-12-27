@@ -1,0 +1,274 @@
+A8-RISC24 v1.3 | Demonstration program map
+Source: program.mem (256 x 24-bit words)
+Addresses and register values are hexadecimal unless noted.
+
+Address  Word     Assembly / word type            Expected effect
+----------------------------------------------------------------------------------------
+00       E6000A   MOVI R0,#10                     R0 = 0A
+01       E60105   MOVI R1,#5                      R1 = 05
+02       E00810   ADD R2,R0,R1                    R2 = 0F
+03       E08C10   SUB R3,R0,R1                    R3 = 05
+04       E85020   STRI R2,[0x20]                  RAM[20] = 0F
+05       E82020   LDRI R4,[0x20]                  R4 = 0F
+06       E22220   CMP R4,R2                       NZCV = 0110
+07       1887C0   BNE 0x1F                        Not taken: Z = 1
+08       EC0800   PUSH R2                         SP = EF; RAM[EF] = 0F
+09       EC5400   POP R5                          R5 = 0F; SP = F0
+0A       E8C400   BL 0x10                         LR = 0B; PC = 10
+0B       EB1890   ADDX R6,R1,R1,LSL #1            R6 = 05 + 0A = 0F
+0C       000004   Extension word                  Shift type 000; length 001
+0D       EA4000   HALT                            Normal stop; PC = 0E
+0E       EA0000   NOP                             Padding; not executed on normal path
+0F       EA0000   NOP                             Padding; not executed on normal path
+10       E64001   ADDI R0,R0,#1                   R0 = 0B
+11       E94000   RET                             PC = LR = 0B
+12       EA0000   NOP                             Padding; not executed on normal path
+13       EA0000   NOP                             Padding; not executed on normal path
+14       EA0000   NOP                             Padding; not executed on normal path
+15       EA0000   NOP                             Padding; not executed on normal path
+16       EA0000   NOP                             Padding; not executed on normal path
+17       EA0000   NOP                             Padding; not executed on normal path
+18       EA0000   NOP                             Padding; not executed on normal path
+19       EA0000   NOP                             Padding; not executed on normal path
+1A       EA0000   NOP                             Padding; not executed on normal path
+1B       EA0000   NOP                             Padding; not executed on normal path
+1C       EA0000   NOP                             Padding; not executed on normal path
+1D       EA0000   NOP                             Padding; not executed on normal path
+1E       EA0000   NOP                             Padding; not executed on normal path
+1F       EA4000   HALT                            Unexpected branch path
+20       EA0000   NOP                             Padding; not executed on normal path
+21       EA0000   NOP                             Padding; not executed on normal path
+22       EA0000   NOP                             Padding; not executed on normal path
+23       EA0000   NOP                             Padding; not executed on normal path
+24       EA0000   NOP                             Padding; not executed on normal path
+25       EA0000   NOP                             Padding; not executed on normal path
+26       EA0000   NOP                             Padding; not executed on normal path
+27       EA0000   NOP                             Padding; not executed on normal path
+28       EA0000   NOP                             Padding; not executed on normal path
+29       EA0000   NOP                             Padding; not executed on normal path
+2A       EA0000   NOP                             Padding; not executed on normal path
+2B       EA0000   NOP                             Padding; not executed on normal path
+2C       EA0000   NOP                             Padding; not executed on normal path
+2D       EA0000   NOP                             Padding; not executed on normal path
+2E       EA0000   NOP                             Padding; not executed on normal path
+2F       EA0000   NOP                             Padding; not executed on normal path
+30       EA0000   NOP                             Padding; not executed on normal path
+31       EA0000   NOP                             Padding; not executed on normal path
+32       EA0000   NOP                             Padding; not executed on normal path
+33       EA0000   NOP                             Padding; not executed on normal path
+34       EA0000   NOP                             Padding; not executed on normal path
+35       EA0000   NOP                             Padding; not executed on normal path
+36       EA0000   NOP                             Padding; not executed on normal path
+37       EA0000   NOP                             Padding; not executed on normal path
+38       EA0000   NOP                             Padding; not executed on normal path
+39       EA0000   NOP                             Padding; not executed on normal path
+3A       EA0000   NOP                             Padding; not executed on normal path
+3B       EA0000   NOP                             Padding; not executed on normal path
+3C       EA0000   NOP                             Padding; not executed on normal path
+3D       EA0000   NOP                             Padding; not executed on normal path
+3E       EA0000   NOP                             Padding; not executed on normal path
+3F       EA0000   NOP                             Padding; not executed on normal path
+40       EA0000   NOP                             Padding; not executed on normal path
+41       EA0000   NOP                             Padding; not executed on normal path
+42       EA0000   NOP                             Padding; not executed on normal path
+43       EA0000   NOP                             Padding; not executed on normal path
+44       EA0000   NOP                             Padding; not executed on normal path
+45       EA0000   NOP                             Padding; not executed on normal path
+46       EA0000   NOP                             Padding; not executed on normal path
+47       EA0000   NOP                             Padding; not executed on normal path
+48       EA0000   NOP                             Padding; not executed on normal path
+49       EA0000   NOP                             Padding; not executed on normal path
+4A       EA0000   NOP                             Padding; not executed on normal path
+4B       EA0000   NOP                             Padding; not executed on normal path
+4C       EA0000   NOP                             Padding; not executed on normal path
+4D       EA0000   NOP                             Padding; not executed on normal path
+4E       EA0000   NOP                             Padding; not executed on normal path
+4F       EA0000   NOP                             Padding; not executed on normal path
+50       EA0000   NOP                             Padding; not executed on normal path
+51       EA0000   NOP                             Padding; not executed on normal path
+52       EA0000   NOP                             Padding; not executed on normal path
+53       EA0000   NOP                             Padding; not executed on normal path
+54       EA0000   NOP                             Padding; not executed on normal path
+55       EA0000   NOP                             Padding; not executed on normal path
+56       EA0000   NOP                             Padding; not executed on normal path
+57       EA0000   NOP                             Padding; not executed on normal path
+58       EA0000   NOP                             Padding; not executed on normal path
+59       EA0000   NOP                             Padding; not executed on normal path
+5A       EA0000   NOP                             Padding; not executed on normal path
+5B       EA0000   NOP                             Padding; not executed on normal path
+5C       EA0000   NOP                             Padding; not executed on normal path
+5D       EA0000   NOP                             Padding; not executed on normal path
+5E       EA0000   NOP                             Padding; not executed on normal path
+5F       EA0000   NOP                             Padding; not executed on normal path
+60       EA0000   NOP                             Padding; not executed on normal path
+61       EA0000   NOP                             Padding; not executed on normal path
+62       EA0000   NOP                             Padding; not executed on normal path
+63       EA0000   NOP                             Padding; not executed on normal path
+64       EA0000   NOP                             Padding; not executed on normal path
+65       EA0000   NOP                             Padding; not executed on normal path
+66       EA0000   NOP                             Padding; not executed on normal path
+67       EA0000   NOP                             Padding; not executed on normal path
+68       EA0000   NOP                             Padding; not executed on normal path
+69       EA0000   NOP                             Padding; not executed on normal path
+6A       EA0000   NOP                             Padding; not executed on normal path
+6B       EA0000   NOP                             Padding; not executed on normal path
+6C       EA0000   NOP                             Padding; not executed on normal path
+6D       EA0000   NOP                             Padding; not executed on normal path
+6E       EA0000   NOP                             Padding; not executed on normal path
+6F       EA0000   NOP                             Padding; not executed on normal path
+70       EA0000   NOP                             Padding; not executed on normal path
+71       EA0000   NOP                             Padding; not executed on normal path
+72       EA0000   NOP                             Padding; not executed on normal path
+73       EA0000   NOP                             Padding; not executed on normal path
+74       EA0000   NOP                             Padding; not executed on normal path
+75       EA0000   NOP                             Padding; not executed on normal path
+76       EA0000   NOP                             Padding; not executed on normal path
+77       EA0000   NOP                             Padding; not executed on normal path
+78       EA0000   NOP                             Padding; not executed on normal path
+79       EA0000   NOP                             Padding; not executed on normal path
+7A       EA0000   NOP                             Padding; not executed on normal path
+7B       EA0000   NOP                             Padding; not executed on normal path
+7C       EA0000   NOP                             Padding; not executed on normal path
+7D       EA0000   NOP                             Padding; not executed on normal path
+7E       EA0000   NOP                             Padding; not executed on normal path
+7F       EA0000   NOP                             Padding; not executed on normal path
+80       EA0000   NOP                             Padding; not executed on normal path
+81       EA0000   NOP                             Padding; not executed on normal path
+82       EA0000   NOP                             Padding; not executed on normal path
+83       EA0000   NOP                             Padding; not executed on normal path
+84       EA0000   NOP                             Padding; not executed on normal path
+85       EA0000   NOP                             Padding; not executed on normal path
+86       EA0000   NOP                             Padding; not executed on normal path
+87       EA0000   NOP                             Padding; not executed on normal path
+88       EA0000   NOP                             Padding; not executed on normal path
+89       EA0000   NOP                             Padding; not executed on normal path
+8A       EA0000   NOP                             Padding; not executed on normal path
+8B       EA0000   NOP                             Padding; not executed on normal path
+8C       EA0000   NOP                             Padding; not executed on normal path
+8D       EA0000   NOP                             Padding; not executed on normal path
+8E       EA0000   NOP                             Padding; not executed on normal path
+8F       EA0000   NOP                             Padding; not executed on normal path
+90       EA0000   NOP                             Padding; not executed on normal path
+91       EA0000   NOP                             Padding; not executed on normal path
+92       EA0000   NOP                             Padding; not executed on normal path
+93       EA0000   NOP                             Padding; not executed on normal path
+94       EA0000   NOP                             Padding; not executed on normal path
+95       EA0000   NOP                             Padding; not executed on normal path
+96       EA0000   NOP                             Padding; not executed on normal path
+97       EA0000   NOP                             Padding; not executed on normal path
+98       EA0000   NOP                             Padding; not executed on normal path
+99       EA0000   NOP                             Padding; not executed on normal path
+9A       EA0000   NOP                             Padding; not executed on normal path
+9B       EA0000   NOP                             Padding; not executed on normal path
+9C       EA0000   NOP                             Padding; not executed on normal path
+9D       EA0000   NOP                             Padding; not executed on normal path
+9E       EA0000   NOP                             Padding; not executed on normal path
+9F       EA0000   NOP                             Padding; not executed on normal path
+A0       EA0000   NOP                             Padding; not executed on normal path
+A1       EA0000   NOP                             Padding; not executed on normal path
+A2       EA0000   NOP                             Padding; not executed on normal path
+A3       EA0000   NOP                             Padding; not executed on normal path
+A4       EA0000   NOP                             Padding; not executed on normal path
+A5       EA0000   NOP                             Padding; not executed on normal path
+A6       EA0000   NOP                             Padding; not executed on normal path
+A7       EA0000   NOP                             Padding; not executed on normal path
+A8       EA0000   NOP                             Padding; not executed on normal path
+A9       EA0000   NOP                             Padding; not executed on normal path
+AA       EA0000   NOP                             Padding; not executed on normal path
+AB       EA0000   NOP                             Padding; not executed on normal path
+AC       EA0000   NOP                             Padding; not executed on normal path
+AD       EA0000   NOP                             Padding; not executed on normal path
+AE       EA0000   NOP                             Padding; not executed on normal path
+AF       EA0000   NOP                             Padding; not executed on normal path
+B0       EA0000   NOP                             Padding; not executed on normal path
+B1       EA0000   NOP                             Padding; not executed on normal path
+B2       EA0000   NOP                             Padding; not executed on normal path
+B3       EA0000   NOP                             Padding; not executed on normal path
+B4       EA0000   NOP                             Padding; not executed on normal path
+B5       EA0000   NOP                             Padding; not executed on normal path
+B6       EA0000   NOP                             Padding; not executed on normal path
+B7       EA0000   NOP                             Padding; not executed on normal path
+B8       EA0000   NOP                             Padding; not executed on normal path
+B9       EA0000   NOP                             Padding; not executed on normal path
+BA       EA0000   NOP                             Padding; not executed on normal path
+BB       EA0000   NOP                             Padding; not executed on normal path
+BC       EA0000   NOP                             Padding; not executed on normal path
+BD       EA0000   NOP                             Padding; not executed on normal path
+BE       EA0000   NOP                             Padding; not executed on normal path
+BF       EA0000   NOP                             Padding; not executed on normal path
+C0       EA0000   NOP                             Padding; not executed on normal path
+C1       EA0000   NOP                             Padding; not executed on normal path
+C2       EA0000   NOP                             Padding; not executed on normal path
+C3       EA0000   NOP                             Padding; not executed on normal path
+C4       EA0000   NOP                             Padding; not executed on normal path
+C5       EA0000   NOP                             Padding; not executed on normal path
+C6       EA0000   NOP                             Padding; not executed on normal path
+C7       EA0000   NOP                             Padding; not executed on normal path
+C8       EA0000   NOP                             Padding; not executed on normal path
+C9       EA0000   NOP                             Padding; not executed on normal path
+CA       EA0000   NOP                             Padding; not executed on normal path
+CB       EA0000   NOP                             Padding; not executed on normal path
+CC       EA0000   NOP                             Padding; not executed on normal path
+CD       EA0000   NOP                             Padding; not executed on normal path
+CE       EA0000   NOP                             Padding; not executed on normal path
+CF       EA0000   NOP                             Padding; not executed on normal path
+D0       EA0000   NOP                             Padding; not executed on normal path
+D1       EA0000   NOP                             Padding; not executed on normal path
+D2       EA0000   NOP                             Padding; not executed on normal path
+D3       EA0000   NOP                             Padding; not executed on normal path
+D4       EA0000   NOP                             Padding; not executed on normal path
+D5       EA0000   NOP                             Padding; not executed on normal path
+D6       EA0000   NOP                             Padding; not executed on normal path
+D7       EA0000   NOP                             Padding; not executed on normal path
+D8       EA0000   NOP                             Padding; not executed on normal path
+D9       EA0000   NOP                             Padding; not executed on normal path
+DA       EA0000   NOP                             Padding; not executed on normal path
+DB       EA0000   NOP                             Padding; not executed on normal path
+DC       EA0000   NOP                             Padding; not executed on normal path
+DD       EA0000   NOP                             Padding; not executed on normal path
+DE       EA0000   NOP                             Padding; not executed on normal path
+DF       EA0000   NOP                             Padding; not executed on normal path
+E0       EA0000   NOP                             Padding; not executed on normal path
+E1       EA0000   NOP                             Padding; not executed on normal path
+E2       EA0000   NOP                             Padding; not executed on normal path
+E3       EA0000   NOP                             Padding; not executed on normal path
+E4       EA0000   NOP                             Padding; not executed on normal path
+E5       EA0000   NOP                             Padding; not executed on normal path
+E6       EA0000   NOP                             Padding; not executed on normal path
+E7       EA0000   NOP                             Padding; not executed on normal path
+E8       EA0000   NOP                             Padding; not executed on normal path
+E9       EA0000   NOP                             Padding; not executed on normal path
+EA       EA0000   NOP                             Padding; not executed on normal path
+EB       EA0000   NOP                             Padding; not executed on normal path
+EC       EA0000   NOP                             Padding; not executed on normal path
+ED       EA0000   NOP                             Padding; not executed on normal path
+EE       EA0000   NOP                             Padding; not executed on normal path
+EF       EA0000   NOP                             Padding; not executed on normal path
+F0       EA0000   NOP                             Padding; not executed on normal path
+F1       EA0000   NOP                             Padding; not executed on normal path
+F2       EA0000   NOP                             Padding; not executed on normal path
+F3       EA0000   NOP                             Padding; not executed on normal path
+F4       EA0000   NOP                             Padding; not executed on normal path
+F5       EA0000   NOP                             Padding; not executed on normal path
+F6       EA0000   NOP                             Padding; not executed on normal path
+F7       EA0000   NOP                             Padding; not executed on normal path
+F8       EA0000   NOP                             Padding; not executed on normal path
+F9       EA0000   NOP                             Padding; not executed on normal path
+FA       EA0000   NOP                             Padding; not executed on normal path
+FB       EA0000   NOP                             Padding; not executed on normal path
+FC       EA0000   NOP                             Padding; not executed on normal path
+FD       EA0000   NOP                             Padding; not executed on normal path
+FE       EA0000   NOP                             Padding; not executed on normal path
+FF       EA0000   NOP                             Padding; not executed on normal path
+
+NORMAL EXECUTION ORDER (word addresses)
+00 01 02 03 04 05 06 07 08 09 0A 10 11 0B 0C 0D
+0C is extension data, not a separate instruction.
+15 instructions executed or conditionally skipped; 16 words fetched.
+
+EXPECTED FINAL STATE (demo only)
+R0=0B R1=05 R2=0F R3=05 R4=0F R5=0F R6=0F R7=00
+PC=0E LR=0B SP=F0 CPSR=6 (N=0 Z=1 C=1 V=0)
+RAM[20]=0F; ER=000004; IR=EA4000; halted=1; faulted=0
+These expectations match the demonstration checks in cpu_top_tb.v.
+The separate ISA verification testbench loads its own programs.
